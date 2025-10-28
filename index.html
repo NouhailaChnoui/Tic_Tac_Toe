@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe - Design Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo">
+                <h1>⭕<span class="logo-accent">TIC</span>TAC<span class="logo-accent">TOE</span>❌</h1>
+                <div class="subtitle">STRATÉGIE ULTIME</div>
+            </div>
+            
+            <div class="game-mode-selector">
+                <button class="mode-btn active" data-mode="2players">
+                    <span class="btn-icon">👥</span>
+                    <span class="btn-text">2 Joueurs</span>
+                </button>
+                <button class="mode-btn" data-mode="vsComputer">
+                    <span class="btn-icon">🤖</span>
+                    <span class="btn-text">VS IA</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <div class="stat-label">TOUR ACTUEL</div>
+                    <div class="stat-value">
+                        <span class="player-symbol" id="currentPlayer">X</span>
+                        <span class="player-name" id="currentPlayerText">JOUEUR 1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="score-cards">
+                <div class="score-card x-score">
+                    <div class="score-header">
+                        <span class="score-icon">❌</span>
+                        <span class="score-label">JOUEUR X</span>
+                    </div>
+                    <div class="score-value" id="scoreX">0</div>
+                </div>
+                
+                <div class="score-card draw-score">
+                    <div class="score-header">
+                        <span class="score-icon">⚔️</span>
+                        <span class="score-label">MATCHS NULS</span>
+                    </div>
+                    <div class="score-value" id="scoreDraw">0</div>
+                </div>
+                
+                <div class="score-card o-score">
+                    <div class="score-header">
+                        <span class="score-icon">⭕</span>
+                        <span class="score-label">JOUEUR O</span>
+                    </div>
+                    <div class="score-value" id="scoreO">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board-container">
+            <div class="board-frame">
+                <div class="board-glow"></div>
+                <div class="game-board" id="gameBoard">
+                    <div class="cell" data-index="0">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="1">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="2">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="3">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="4">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="5">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="6">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="7">
+                        <div class="cell-content"></div>
+                    </div>
+                    <div class="cell" data-index="8">
+                        <div class="cell-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button id="restartBtn" class="btn btn-danger">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">NOUVELLE PARTIE</span>
+            </button>
+            <button id="resetScoreBtn" class="btn btn-dark">
+                <span class="btn-icon">📊</span>
+                <span class="btn-text">RESET SCORES</span>
+            </button>
+        </div>
+
+        <!-- AI Difficulty -->
+        <div class="ai-section" id="difficultySection">
+            <div class="section-title">NIVEAU DE L'IA</div>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn active" data-difficulty="easy">
+                    <span class="diff-icon">🎯</span>
+                    <span class="diff-text">FACILE</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="medium">
+                    <span class="diff-icon">⚡</span>
+                    <span class="diff-text">MOYEN</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <span class="diff-icon">🚀</span>
+                    <span class="diff-text">EXPERT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Status -->
+        <div class="game-status" id="gameStatus">
+            <div class="status-content">
+                <span class="status-icon">🎮</span>
+                <span class="status-text">À VOUS DE JOUER!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Line -->
+    <div class="win-line" id="winLine"></div>
+
+    <!-- Modal -->
+    <div class="modal" id="gameResultModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">VICTOIRE!</h2>
+                    <div class="modal-glow"></div>
+                </div>
+                <div class="modal-body">
+                    <p id="modalMessage">Le joueur X remporte la partie!</p>
+                    <div class="winner-display">
+                        <div class="winner-symbol" id="winnerSymbol">❌</div>
+                        <div class="winner-glow"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="playAgainBtn" class="btn btn-danger">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">REJOUER</span>
+                    </button>
+                    <button id="closeModalBtn" class="btn btn-dark">
+                        <span class="btn-icon">✕</span>
+                        <span class="btn-text">FERMER</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
